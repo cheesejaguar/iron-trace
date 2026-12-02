@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest";
 import { ReplayEngine } from "../engine";
 import type { NormalizedAlert } from "@/types";
 import { ThreatCategory } from "@/types";
@@ -28,9 +28,9 @@ function makeAlerts(count: number, intervalMs = 10000): NormalizedAlert[] {
 }
 
 describe("ReplayEngine", () => {
-  let onAlert: ReturnType<typeof vi.fn>;
-  let onTimeUpdate: ReturnType<typeof vi.fn>;
-  let onComplete: ReturnType<typeof vi.fn>;
+  let onAlert: Mock<(alert: NormalizedAlert) => void>;
+  let onTimeUpdate: Mock<(time: string) => void>;
+  let onComplete: Mock<() => void>;
   let engine: ReplayEngine;
 
   const emittedIds = () =>
